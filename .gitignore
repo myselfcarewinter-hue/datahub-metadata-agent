@@ -1,0 +1,25 @@
+# Virtual Environments (DO NOT PUSH TO GITHUB)
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Python Bytecode & Cache Files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment Variables & API Secrets
+.env
+.env.local
+.env.*
+
+# VS Code & IDE Settings
+.vscode/
+.idea/
+
+# OS System Files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staging model for orders data from the my_company.public.orders table. PII in customer_email is masked for privacy."
+    columns:
+      - name: order_id
+        description: "Primary key of the order"
+        tests:
+          - not_null
+          - unique
+      - name: customer_email_masked
+        description: "SHA256 masked user email identifier (originally PII)"
+        tests:
+          - not_null # Masked email should still exist if original did
+      - name: total_amount
+        description: "Total value of transaction"
+        tests:
+          - not_null
+      - name: order_status
+        description: "Status (COMPLETED, PENDING, CANCELLED)"
+        # Optional: - accepted_values: { values: ['COMPLETED', 'PENDING', 'CANCELLED'] }
+      - name: created_at
+        description: "Record creation date"

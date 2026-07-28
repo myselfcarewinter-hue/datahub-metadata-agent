@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staging model for orders data, with PII masking for customer email."
+    columns:
+      - name: order_id
+        description: "Primary key of the order"
+        tests:
+          - not_null
+          - unique
+      - name: customer_email_masked
+        description: "Masked user email identifier (SHA256 hash of original PII)"
+        # No direct tests for masked column content; testing original PII is outside this scope.
+      - name: total_amount
+        description: "Total value of transaction"
+        tests:
+          - not_null
+      - name: order_status
+        description: "Status (COMPLETED, PENDING, CANCELLED)"
+      - name: created_at
+        description: "Record creation date"
